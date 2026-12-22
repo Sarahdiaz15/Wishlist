@@ -1,37 +1,54 @@
-import { useEffect, useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { supabase, type Profile } from './lib/supabase'
-import { useSession } from './lib/useSession'
-import Login from './pages/Login'
-import SetupProfile from './pages/SetupProfile'
-import Home from './pages/Home'
-import ItemForm from './pages/ItemForm'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { ProveedorDatos } from './lib/datos'
+import { useSesion } from './lib/useSesion'
+import { ClaveNueva, CrearCuenta, Entrar, Recuperar } from './pages/Acceso'
+import { Anadir, CompletarPendiente, Editar, Importar } from './pages/Anadir'
+import { AtajoIphone, Cuenta, MiPerfil } from './pages/Cuenta'
+import Detalle from './pages/Detalle'
+import { Arranque, CargandoLista, SinDatos } from './pages/Estados'
+import Guia from './pages/Guia'
+import Inicio from './pages/Inicio'
+import Lista from './pages/Lista'
+import Regalar from './pages/Regalar'
 
 export default function App() {
-  const session = useSession()
-  const [me, setMe] = useState<Profile | null | undefined>(undefined)
+  const { sesion, recuperando, caducada, finRecuperar } = useSesion()
+  const { pathname } = useLocation()
 
-  useEffect(() => {
-    if (!session) return
-    supabase
-      .from('profiles')
-      .select('id, name')
-      .eq('id', session.user.id)
-      .maybeSingle()
-      .then(({ data }) => setMe(data))
-  }, [session])
-
-  if (session === undefined) return <div className="center">Cargando… 🎀</div>
-  if (!session) return <Login />
-  if (me === undefined) return <div className="center">Cargando… 🎀</div>
-  if (me === null) return <SetupProfile userId={session.user.id} onDone={setMe} />
-
+  if (sesion === undefined) return <Arranque />
+  if (sesion && recuperando) return <ClaveNueva alTerminar={finRecuperar} />
+  if (!sesion) {
+    return (
+      <Routes>
+        <Route path="/registro" element={<CrearCuenta />} />
+        <Route path="/recuperar" element={<Recuperar />} />
+        {/* Conserva la dirección: si venía de compartir, sigue ahí al entrar. */}
+        <Route path="*" element={<Entrar caducada={caducada} />} />
+      </Routes>
+    )
+  }
   return (
-    <Routes>
-      <Route path="/" element={<Home me={me} />} />
-      <Route path="/nuevo" element={<ItemForm me={me} />} />
-      <Route path="/importar" element={<ItemForm me={me} />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <ProveedorDatos
+      key={sesion.user.id}
+      usuario={sesion.user.id}
+      cargando={pathname.startsWith('/lista/') ? <CargandoLista /> : <Arranque />}
+      fallo={(sinInternet, reintentar) => <SinDatos sinInternet={sinInternet} reintentar={reintentar} />}
+    >
+      <Routes>
+        <Route path="/" element={<Inicio />} />
+        <Route path="/lista/:id" element={<Lista />} />
+        <Route path="/deseo/:id" element={<Detalle />} />
+        <Route path="/deseo/:id/editar" element={<Editar />} />
+        <Route path="/nuevo" element={<Anadir />} />
+        <Route path="/importar" element={<Importar />} />
+        <Route path="/completar/:id" element={<CompletarPendiente />} />
+        <Route path="/regalar" element={<Regalar />} />
+        <Route path="/cuenta" element={<Cuenta />} />
+        <Route path="/perfil" element={<MiPerfil usuario={sesion.user} />} />
+        <Route path="/atajo" element={<AtajoIphone />} />
+        <Route path="/guia" element={<Guia />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </ProveedorDatos>
   )
 }

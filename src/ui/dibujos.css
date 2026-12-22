@@ -1,0 +1,362 @@
+.movil {
+  position: relative;
+  width: 176px;
+  height: 300px;
+  flex: none;
+  border: 6px solid #2b1f1e;
+  border-radius: 30px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgb(67 48 46 / 0.22);
+  font-size: 10px;
+}
+.movil > * {
+  position: absolute;
+}
+.camara {
+  top: 9px;
+  left: 50%;
+  translate: -50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1e1514;
+}
+.camara.isla {
+  top: 7px;
+  width: 54px;
+  height: 16px;
+  border-radius: 10px;
+}
+.d-pagina {
+  left: 0;
+  right: 0;
+  height: 210px;
+  padding: 16px 14px;
+  background: var(--crema);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.d-titulo {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.d-titulo b,
+.d-casi b {
+  font-weight: 800;
+}
+.d-cartas {
+  display: flex;
+  gap: 6px;
+}
+.d-cartas i {
+  width: 44px;
+  height: 60px;
+  border-radius: 8px;
+  background: var(--azul);
+}
+.d-cartas i:nth-child(2) {
+  background: var(--mantequilla);
+}
+.d-chrome {
+  left: 0;
+  right: 0;
+  top: 28px;
+  height: 36px;
+  padding: 0 8px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.d-chrome > span,
+.d-safari > span {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  line-height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: #f1f1f1;
+  color: var(--suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.d-safari {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  padding: 8px 10px;
+  background: #f7f7f7;
+  border-top: 1px solid #e5e5e5;
+  color: #2f7bf6;
+}
+.d-safari > span {
+  display: block;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 9px;
+  background: #fff;
+  text-align: center;
+}
+.d-safari > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 6px 0;
+}
+.d-safari svg:nth-child(2) {
+  color: #c9c9c9;
+}
+.d-sombra {
+  inset: 0;
+  background: rgb(0 0 0 / 0.35);
+}
+.d-menu {
+  right: 6px;
+  top: 30px;
+  width: 146px;
+  padding: 4px 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.2);
+  font-size: 9px;
+}
+.d-menu > * {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.d-instalar {
+  left: 12px;
+  right: 12px;
+  top: 92px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.d-instalar b {
+  font-size: 12px;
+}
+.d-instalar > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.d-instalar em {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  font-style: normal;
+  font-weight: 700;
+  color: #2f6fdb;
+}
+.d-fondo {
+  inset: 0;
+  background: linear-gradient(170deg, var(--azul), var(--mantequilla));
+}
+.d-apps {
+  left: 14px;
+  right: 14px;
+  top: 50px;
+  display: grid;
+  grid-template-columns: repeat(4, 30px);
+  justify-content: space-between;
+  row-gap: 18px;
+}
+.d-apps i {
+  height: 30px;
+  border-radius: 9px;
+}
+.d-producto {
+  inset: 0;
+}
+.d-producto > * {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+}
+.d-producto header {
+  top: 26px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.d-producto header b {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.d-prenda {
+  top: 60px;
+  height: 150px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #f3ece0, #e8dccb);
+  display: grid;
+  place-items: center;
+}
+.d-producto > span {
+  top: 216px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.d-producto > strong {
+  top: 231px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.d-producto footer {
+  bottom: 9px;
+  height: 28px;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.d-hoja {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 10px;
+  border-radius: 18px 18px 0 0;
+  background: #fff;
+}
+.d-hoja hr {
+  width: 30px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border: 0;
+  border-radius: 2px;
+  background: #ddd;
+}
+.d-hoja p {
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.d-contactos {
+  display: flex;
+  justify-content: space-between;
+}
+.d-contactos > span {
+  width: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 7.5px;
+  white-space: nowrap;
+}
+.d-contactos i {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.d-ios {
+  padding: 10px 8px;
+  background: #f2f2f7;
+}
+.d-ios .d-contactos {
+  margin-bottom: 10px;
+}
+.d-lista {
+  border-radius: 10px;
+  background: #fff;
+  font-size: 9px;
+}
+.d-lista div {
+  height: 26px;
+  white-space: nowrap;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.d-lista div + div {
+  border-top: 1px solid #eee;
+}
+.d-lista i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #ddd;
+}
+.d-atajo {
+  left: 10px;
+  right: 10px;
+  top: 60px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 8px;
+  white-space: nowrap;
+  color: var(--suave);
+}
+.d-atajo b {
+  font-size: 12px;
+  color: var(--burdeos);
+}
+.d-atajo em {
+  width: 100%;
+  height: 30px;
+  border-radius: 9px;
+  background: #2f7bf6;
+  color: #fff;
+  font: 700 10px 'Inter Variable', sans-serif;
+  display: grid;
+  place-items: center;
+}
+.d-casi {
+  left: 12px;
+  top: 30px;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.d-campo {
+  left: 12px;
+  right: 12px;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+.d-campo span {
+  margin-top: 3px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  font-size: 9.5px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+}
+.d-guardar {
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--burdeos);
+  color: var(--mantequilla);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}

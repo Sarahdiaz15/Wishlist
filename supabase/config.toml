@@ -1,0 +1,8 @@
+project_id = "wishlist"
+
+# Las dos comprueban la identidad en su propio código.
+[functions.leer-producto]
+verify_jwt = false
+
+[functions.atajo]
+verify_jwt = false
