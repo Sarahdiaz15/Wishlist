@@ -5,7 +5,7 @@ const POR_CODIGO: Record<string, string> = {
   email_not_confirmed: 'Falta confirmar tu email. Abre el enlace que te enviamos.',
   user_already_exists: 'Ya hay una cuenta con este email. ¿Quieres entrar?',
   email_exists: 'Ya hay una cuenta con este email.',
-  weak_password: 'Usa al menos 6 caracteres.',
+  weak_password: 'Usa al menos 8 caracteres.',
   same_password: 'La contraseña nueva tiene que ser distinta de la actual.',
   email_address_invalid: 'Este email no es correcto.',
   validation_failed: 'Este email no es correcto.',

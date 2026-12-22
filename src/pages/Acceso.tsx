@@ -32,7 +32,7 @@ const errorEmail = (email: string) =>
     : /^\S+@\S+\.\S+$/.test(email.trim())
       ? undefined
       : 'Este email no es correcto.'
-const errorClave = (clave: string) => (clave.length < 6 ? 'Usa al menos 6 caracteres.' : undefined)
+const errorClave = (clave: string) => (clave.length < 8 ? 'Usa al menos 8 caracteres.' : undefined)
 const hayErrores = (e: Errores) => Object.values(e).some(Boolean)
 
 /** El botón solo sale si Google está activado en Supabase. */
@@ -237,7 +237,7 @@ export function CrearCuenta() {
         etiqueta="Contraseña"
         icono="candado"
         type="password"
-        placeholder="Mínimo 6 caracteres"
+        placeholder="Mínimo 8 caracteres"
         autoComplete="new-password"
         value={clave}
         onChange={(e) => setClave(e.target.value)}
@@ -342,7 +342,7 @@ export function ClaveNueva({ alTerminar }: { alTerminar: () => void }) {
         etiqueta="Nueva contraseña"
         icono="candado"
         type="password"
-        placeholder="Mínimo 6 caracteres"
+        placeholder="Mínimo 8 caracteres"
         autoComplete="new-password"
         value={clave}
         onChange={(e) => setClave(e.target.value)}

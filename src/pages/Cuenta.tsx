@@ -116,7 +116,7 @@ export function MiPerfil({ usuario }: { usuario: User }) {
     const e = {
       nombre: nombre.trim() ? undefined : 'Escribe tu nombre.',
       email: /^\S+@\S+\.\S+$/.test(nuevoEmail) ? undefined : 'Este email no es correcto.',
-      clave: clave && clave.length < 6 ? 'Usa al menos 6 caracteres.' : undefined,
+      clave: clave && clave.length < 8 ? 'Usa al menos 8 caracteres.' : undefined,
       clave2: clave === clave2 ? undefined : 'Las dos contraseñas no son iguales.',
     }
     setErrores(e)
@@ -210,7 +210,7 @@ export function MiPerfil({ usuario }: { usuario: User }) {
                 <Campo
                   etiqueta="Nueva contraseña"
                   type="password"
-                  placeholder="Mínimo 6 caracteres"
+                  placeholder="Mínimo 8 caracteres"
                   autoComplete="new-password"
                   value={clave}
                   onChange={(e) => setClave(e.target.value)}

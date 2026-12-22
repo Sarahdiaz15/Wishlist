@@ -187,7 +187,7 @@ export function leerHtml(html: string, u: URL): Producto {
 
   return {
     url: u.href,
-    title: nombre || (og ? limpiarTitulo(og, tienda(u)) : null) || deUrl.title,
+    title: (nombre || (og ? limpiarTitulo(og, tienda(u)) : null) || deUrl.title)?.slice(0, 120) ?? null,
     store: tienda(u),
     price:
       precioOferta(p?.offers) ??
