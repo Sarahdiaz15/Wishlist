@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useAviso } from '../lib/avisos'
 import { supabase } from '../lib/supabase'
 
-/** Enlace de iCloud del atajo. Vacío hasta que se publique desde un iPhone o un Mac. */
-const ENLACE_ATAJO = (import.meta.env.VITE_ATAJO_URL as string | undefined) || null
+/** Enlace de iCloud del atajo. No lleva la clave de nadie: la pide al instalarlo. */
+const ENLACE_ATAJO = 'https://www.icloud.com/shortcuts/2c6e53ff31734f9d9c917a5816807ad5'
 
 export function useClave() {
   const [clave, setClave] = useState<string | null>(null)
@@ -37,14 +37,9 @@ export function BotonCopiarClave({ clave, className, children }: { clave: string
 }
 
 export function BotonInstalarAtajo({ children }: { children: ReactNode }) {
-  const avisar = useAviso()
-  return ENLACE_ATAJO ? (
+  return (
     <a href={ENLACE_ATAJO} target="_blank" rel="noreferrer" className="boton corto">
       {children}
     </a>
-  ) : (
-    <button className="boton corto" onClick={() => avisar('El atajo todavía no está disponible', { icono: 'info' })}>
-      {children}
-    </button>
   )
 }
