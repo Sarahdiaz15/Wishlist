@@ -893,8 +893,10 @@ input::placeholder {
   user-select: none;
   -webkit-user-select: none;
 }
+/* Un pequeño retraso respecto al dedo quita los tirones. */
 .abanico.arrastrando button {
-  transition: none;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
 }
 .con-banner .abanico {
   height: 330px;
@@ -910,7 +912,11 @@ input::placeholder {
   border: 3px solid #fff;
   background: #fff;
   box-shadow: 0 14px 30px rgb(67 48 46 / 0.2);
-  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.25, 1), width 420ms, height 420ms, box-shadow 420ms;
+  width: 220px;
+  height: 304px;
+  will-change: transform;
+  transition: 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-property: transform, z-index, box-shadow;
 }
 .abanico button[aria-current] {
   box-shadow: 0 22px 44px rgb(67 48 46 / 0.28);
