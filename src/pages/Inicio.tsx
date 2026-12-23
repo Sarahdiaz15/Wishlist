@@ -69,7 +69,9 @@ function BannerInstalar() {
 }
 
 /** Píxeles que hay que arrastrar para pasar una tarjeta entera. */
-const PASO = 150
+const PASO = 170
+/** Lo que se mueve el dedo antes de contarlo como deslizar y no como toque. */
+const UMBRAL = 8
 
 /** Tarjetas de la familia. Se pasan deslizando; al tocar una se abre su lista. */
 function Abanico({ familia, yo }: { familia: Persona[]; yo: string }) {
@@ -93,10 +95,9 @@ function Abanico({ familia, yo }: { familia: Persona[]; yo: string }) {
     const lado = lejos <= 1 ? x : Math.sign(x) * (1 - (lejos - 1) / (total / 2 - 1))
     const cerca = 1 - Math.min(lejos, 1)
     return {
-      zIndex: cerca > 0.5 ? 3 : lejos <= 1 ? 1 : 0,
-      width: 176 + 44 * cerca,
-      height: 246 + 58 * cerca,
-      transform: `translate(calc(-50% + ${lado * 116}px), calc(-50% + ${14 * (1 - cerca)}px)) rotate(${lado * 11}deg)`,
+      // En cualquier punto del recorrido, delante va la que está más cerca del centro.
+      zIndex: Math.round(cerca * 10) + (lejos <= 1 ? 1 : 0),
+      transform: `translate(calc(-50% + ${lado * 116}px), calc(-50% + ${14 * (1 - cerca)}px)) rotate(${lado * 11}deg) scale(${0.8 + 0.2 * cerca})`,
     }
   }
 
@@ -104,11 +105,12 @@ function Abanico({ familia, yo }: { familia: Persona[]; yo: string }) {
     if (!gesto.current) return
     const dx = e.clientX - gesto.current.x
     if (!deslizado.current) {
-      if (Math.abs(dx) < 8) return
+      if (Math.abs(dx) < UMBRAL) return
       deslizado.current = true
       e.currentTarget.setPointerCapture(e.pointerId)
     }
-    setArrastre(Math.max(-1, Math.min(1, dx / PASO)))
+    // Se descuenta el umbral para que la tarjeta arranque sin salto.
+    setArrastre(Math.max(-1, Math.min(1, (dx - Math.sign(dx) * UMBRAL) / PASO)))
   }
 
   function soltar(e: PointerEvent<HTMLDivElement>) {
