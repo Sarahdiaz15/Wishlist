@@ -20,7 +20,7 @@ Comprobaciones: `npm run build`, `npm run lint` y `npm test`.
 5. **Atajo de iPhone:** crear un atajo que reciba enlaces desde la hoja de compartir y haga un POST a
    `https://<proyecto>.supabase.co/functions/v1/atajo` con el JSON `{"clave": …, "enlace": …}`. La clave
    se pide al instalarlo. Muestra el texto que devuelve la función. Su enlace de iCloud va en
-   `VITE_ATAJO_URL`.
+   `ENLACE_ATAJO`, en `src/ui/Atajo.tsx`.
 
 ## Cómo funciona
 
