@@ -5,7 +5,7 @@ import { dinero, dominio, leerPrecio, mismoProducto } from '../lib/formato'
 import { faltan } from '../lib/faltan'
 import { leerProducto } from '../lib/leerProducto'
 import type { DatosDeseo } from '../lib/supabase'
-import { buscarEnlace, tienda } from '../../supabase/functions/_shared/producto'
+import { buscarEnlace, nombreDelTexto, tienda } from '../../supabase/functions/_shared/producto'
 import { BotonVolver, Foto, Campo, Nota, Titulo } from '../ui/piezas'
 import { Icono } from '../ui/Icono'
 import { FormDeseo, VACIO } from '../ui/FormDeseo'
@@ -69,16 +69,19 @@ export function Anadir() {
   async function leer(texto: string) {
     if (!texto.trim() || leyendo || texto === ultimo.current) return
     ultimo.current = texto
-    const url = buscarEnlace(texto) ?? (/^[\w-]+(\.[\w-]+)+\//.test(texto.trim()) ? `https://${texto.trim()}` : null)
+    const url = buscarEnlace(texto)
     if (!url) return setMensaje(aviso.noEsTienda)
+    ultimo.current = url
+    setEnlace(url)
     const ya = repetido(url)
     if (ya) return setMensaje(avisoRepetido(ya))
     setMensaje(null)
     setLeyendo(url)
     const r = await leerProducto(url)
     setLeyendo(null)
-    setDatos((d) => ({ version: d.version + 1, valores: { ...VACIO, url, ...r?.producto } }))
-    if (!r?.leido) setMensaje(r?.producto.title ? aviso.aMedias : aviso.ilegible)
+    const title = r?.producto.title ?? nombreDelTexto(texto)
+    setDatos((d) => ({ version: d.version + 1, valores: { ...VACIO, url, store: nombreTienda(url), ...r?.producto, title } }))
+    if (!r?.leido) setMensaje(title ? aviso.aMedias : aviso.ilegible)
   }
 
   async function pegar() {
@@ -226,12 +229,14 @@ export function Importar() {
     let vigente = true
     setDatos(null)
     leerProducto(url).then((r) => {
-      if (vigente) setDatos({ ...VACIO, url, store: nombreTienda(url), ...r?.producto })
+      if (!vigente) return
+      const title = r?.producto.title ?? nombreDelTexto(params.get('text'), params.get('title'))
+      setDatos({ ...VACIO, url, store: nombreTienda(url), ...r?.producto, title })
     })
     return () => {
       vigente = false
     }
-  }, [url])
+  }, [url, params])
 
   if (datos) return <Completar inicial={datos} />
   return (

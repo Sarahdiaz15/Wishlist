@@ -36,6 +36,27 @@ export function buscarEnlace(...textos: (string | null | undefined)[]): string |
     const m = t?.match(/https?:\/\/[^\s<>"']+/i)
     if (m) return m[0].replace(/[).,;]+$/, '')
   }
+  // Algunas tiendas, como Sephora, lo copian sin el https:// ("www.sephora.es/p/821695.html").
+  for (const t of textos) {
+    const m = t?.match(/(?:^|\s)((?:[\w-]+\.)+[a-z]{2,}\/[^\s<>"']+)/i)
+    if (m) return `https://${m[1].replace(/[).,;]+$/, '')}`
+  }
+  return null
+}
+
+/** El nombre que algunas tiendas copian junto al enlace ("Pocket Blush - Colorete… www.sephora.es/p/…"). */
+export function nombreDelTexto(...textos: (string | null | undefined)[]): string | null {
+  for (const t of textos) {
+    const nombre = t
+      ?.replace(/https?:\/\/\S+/gi, ' ')
+      .replace(/(^|\s)(?:[\w-]+\.)+[a-z]{2,}\/\S*/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/[\s:|–-]+$/, '')
+      .trim()
+    if (nombre && nombre.length >= 3 && !/^[¡!]?(mira|echa|descubre|he encontrado|te comparto|check|look)\b/i.test(nombre)) {
+      return nombre.slice(0, 120)
+    }
+  }
   return null
 }
 

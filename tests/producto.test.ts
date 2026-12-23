@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buscarEnlace, desdeUrl, leerHtml, leerProducto, precio, tienda, urlPublica } from '../supabase/functions/_shared/producto.ts'
+import { buscarEnlace, desdeUrl, leerHtml, leerProducto, nombreDelTexto, precio, tienda, urlPublica } from '../supabase/functions/_shared/producto.ts'
 
 const zara = new URL('https://www.zara.com/es/es/vestido-midi-lino-p02731044.html?v1=1')
 
@@ -16,6 +16,15 @@ test('precio en varios formatos', () => {
 test('encuentra el enlace dentro de un texto compartido', () => {
   assert.equal(buscarEnlace(null, 'Mira esto: https://www.zara.com/x.html.'), 'https://www.zara.com/x.html')
   assert.equal(buscarEnlace('hola'), null)
+})
+
+test('nombre y enlace sin https, como los copia Sephora', () => {
+  const t = 'Pocket Blush - Colorete en crema modulable hidratante\nwww.sephora.es/p/821695.html'
+  assert.equal(buscarEnlace(t), 'https://www.sephora.es/p/821695.html')
+  assert.equal(nombreDelTexto(t), 'Pocket Blush - Colorete en crema modulable hidratante')
+  assert.equal(nombreDelTexto(t.replace('www', 'https://www')), 'Pocket Blush - Colorete en crema modulable hidratante')
+  assert.equal(nombreDelTexto('https://www.zara.com/x.html'), null)
+  assert.equal(nombreDelTexto('Mira esto: https://www.zara.com/x.html'), null)
 })
 
 test('solo direcciones públicas', () => {
