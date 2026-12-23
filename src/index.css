@@ -888,6 +888,13 @@ input::placeholder {
   position: relative;
   height: 380px;
   margin: 0 -16px;
+  /* El dedo en horizontal pasa las tarjetas; en vertical sigue moviendo la página. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.abanico.arrastrando button {
+  transition: none;
 }
 .con-banner .abanico {
   height: 330px;
@@ -896,10 +903,9 @@ input::placeholder {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 176px;
-  height: 246px;
   padding: 0;
   border-radius: 26px;
+  -webkit-touch-callout: none;
   overflow: hidden;
   border: 3px solid #fff;
   background: #fff;
@@ -907,8 +913,6 @@ input::placeholder {
   transition: transform 420ms cubic-bezier(0.2, 0.8, 0.25, 1), width 420ms, height 420ms, box-shadow 420ms;
 }
 .abanico button[aria-current] {
-  width: 220px;
-  height: 304px;
   box-shadow: 0 22px 44px rgb(67 48 46 / 0.28);
 }
 .abanico-nombre {

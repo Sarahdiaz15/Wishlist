@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDatos } from '../lib/datos'
 import { faltan } from '../lib/faltan'
@@ -25,7 +25,7 @@ export default function Inicio() {
           <br />
           de la familia
         </h1>
-        {!conBanner && <p className="sub">Toca una lista para verla.</p>}
+        {!conBanner && <p className="sub">Desliza para cambiar de lista.</p>}
       </div>
       <Abanico familia={familia} yo={yo.id} />
       <Menu />
@@ -68,34 +68,88 @@ function BannerInstalar() {
   )
 }
 
+/** Píxeles que hay que arrastrar para pasar una tarjeta entera. */
+const PASO = 150
+
+/** Tarjetas de la familia. Se pasan deslizando; al tocar una se abre su lista. */
 function Abanico({ familia, yo }: { familia: Persona[]; yo: string }) {
   const navegar = useNavigate()
   const [centro, setCentro] = useState(0)
-  const actual = familia[centro]
+  // Fracción de tarjeta arrastrada, de -1 a 1. Null cuando no hay ningún dedo encima.
+  const [arrastre, setArrastre] = useState<number | null>(null)
+  const gesto = useRef<{ x: number; hora: number } | null>(null)
+  const deslizado = useRef(false)
   const total = familia.length
+  const actual = familia[centro]
 
   const nombre = (p: Persona) => (p.id === yo ? 'Mi lista' : p.name)
+
   const pose = (i: number) => {
-    // 0 en el centro, 1 a la derecha, -1 a la izquierda; el resto queda detrás.
-    const hueco = (i - centro + total) % total
-    const lado = hueco === 0 ? 0 : hueco === 1 ? 1 : hueco === total - 1 ? -1 : 0
-    if (hueco === 0) return { zIndex: 3, transform: 'translate(-50%, -50%)' }
+    // Distancia al centro, dando la vuelta: 0 delante, 1 a la derecha, -1 a la izquierda.
+    let x = (((i - centro + (arrastre ?? 0)) % total) + total) % total
+    if (x > total / 2) x -= total
+    const lejos = Math.abs(x)
+    // Pasado el lateral, la tarjeta vuelve al centro por detrás de las demás.
+    const lado = lejos <= 1 ? x : Math.sign(x) * (1 - (lejos - 1) / (total / 2 - 1))
+    const cerca = 1 - Math.min(lejos, 1)
     return {
-      zIndex: lado ? 1 : 0,
-      transform: `translate(calc(-50% + ${lado * 116}px), calc(-50% + 14px)) rotate(${lado * 11}deg)`,
+      zIndex: cerca > 0.5 ? 3 : lejos <= 1 ? 1 : 0,
+      width: 176 + 44 * cerca,
+      height: 246 + 58 * cerca,
+      transform: `translate(calc(-50% + ${lado * 116}px), calc(-50% + ${14 * (1 - cerca)}px)) rotate(${lado * 11}deg)`,
     }
+  }
+
+  function mover(e: PointerEvent<HTMLDivElement>) {
+    if (!gesto.current) return
+    const dx = e.clientX - gesto.current.x
+    if (!deslizado.current) {
+      if (Math.abs(dx) < 8) return
+      deslizado.current = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
+    setArrastre(Math.max(-1, Math.min(1, dx / PASO)))
+  }
+
+  function soltar(e: PointerEvent<HTMLDivElement>) {
+    if (gesto.current && deslizado.current) {
+      const dx = e.clientX - gesto.current.x
+      const rapido = Math.abs(dx) / (e.timeStamp - gesto.current.hora) > 0.25
+      if (Math.abs(dx) > PASO / 3 || rapido) setCentro((centro - Math.sign(dx) + total) % total)
+    }
+    cancelar()
+  }
+
+  function cancelar() {
+    gesto.current = null
+    setArrastre(null)
   }
 
   return (
     <>
-      <div className="abanico">
+      <div
+        className={arrastre === null ? 'abanico' : 'abanico arrastrando'}
+        onPointerDown={(e) => {
+          deslizado.current = false
+          if (e.isPrimary && e.button === 0 && total > 1) gesto.current = { x: e.clientX, hora: e.timeStamp }
+        }}
+        onPointerMove={mover}
+        onPointerUp={soltar}
+        onPointerCancel={cancelar}
+        onPointerLeave={() => !deslizado.current && cancelar()}
+        onDragStart={(e) => e.preventDefault()}
+        // Al acabar de deslizar no se abre la tarjeta que queda bajo el dedo.
+        onClickCapture={(e) => deslizado.current && e.detail > 0 && e.stopPropagation()}
+      >
         {familia.map((p, i) => (
           <button
             key={p.id ?? p.name}
             aria-label={p.id === yo ? 'Mi lista' : `La lista de ${p.name}`}
             aria-current={i === centro || undefined}
             style={pose(i)}
-            onClick={() => (i !== centro ? setCentro(i) : p.id && navegar(`/lista/${p.id}`))}
+            // Con teclado, la tarjeta enfocada pasa al centro.
+            onFocus={(e) => e.currentTarget.matches(':focus-visible') && setCentro(i)}
+            onClick={() => (p.id ? navegar(`/lista/${p.id}`) : setCentro(i))}
           >
             {p.avatar_url ? (
               <Foto src={p.avatar_url} />
