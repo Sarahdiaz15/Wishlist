@@ -34,6 +34,11 @@ const aviso = {
       <b>Este enlace no se puede leer.</b> Escribe los datos abajo.
     </>
   ),
+  aMedias: (
+    <>
+      <b>Esta tienda no deja leer el precio ni la foto.</b> Añádelos abajo.
+    </>
+  ),
   noEsTienda: (
     <>
       <b>Esto no parece un enlace de una tienda.</b> Copia el enlace desde la página del producto.
@@ -73,7 +78,7 @@ export function Anadir() {
     const r = await leerProducto(url)
     setLeyendo(null)
     setDatos((d) => ({ version: d.version + 1, valores: { ...VACIO, url, ...r?.producto } }))
-    if (!r?.leido) setMensaje(aviso.ilegible)
+    if (!r?.leido) setMensaje(r?.producto.title ? aviso.aMedias : aviso.ilegible)
   }
 
   async function pegar() {
