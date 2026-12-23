@@ -1,6 +1,6 @@
 // La llama el Atajo de iPhone al compartir. No hay sesión: se identifica con la
 // clave personal de cada una. Guarda el deseo como pendiente de completar.
-import { buscarEnlace, leerProducto, urlPublica } from '../_shared/producto.ts'
+import { buscarEnlace, leerProducto, nombreDelTexto, urlPublica } from '../_shared/producto.ts'
 import { admin, copiarFoto } from '../_shared/servidor.ts'
 
 const responder = (texto: string, status = 200) =>
@@ -17,10 +17,12 @@ Deno.serve(async (req) => {
     : { data: null }
   if (!fila) return responder('La clave no es correcta. Cópiala otra vez desde Wishnest.', 401)
 
-  const u = urlPublica(buscarEnlace(String(cuerpo.enlace ?? '')) ?? '')
+  const compartido = String(cuerpo.enlace ?? '')
+  const u = urlPublica(buscarEnlace(compartido) ?? '')
   if (!u) return responder('Esto no parece un enlace de una tienda.', 400)
 
   const { producto } = await leerProducto(u)
+  producto.title ??= nombreDelTexto(compartido)
 
   const { data: repetido } = await sb
     .from('items')
