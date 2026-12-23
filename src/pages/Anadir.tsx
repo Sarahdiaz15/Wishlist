@@ -84,18 +84,6 @@ export function Anadir() {
     if (!r?.leido) setMensaje(title ? aviso.aMedias : aviso.ilegible)
   }
 
-  async function pegar() {
-    try {
-      const t = await navigator.clipboard.readText()
-      setEnlace(t)
-      ultimo.current = ''
-      leer(t)
-    } catch {
-      // Sin permiso para leer el portapapeles: que lo pegue ella en el campo.
-      campo.current?.focus()
-    }
-  }
-
   return (
     <main className="pantalla con-pie">
       <div className="barra">
@@ -108,7 +96,8 @@ export function Anadir() {
           className="fila"
           onSubmit={(e) => {
             e.preventDefault()
-            leer(enlace)
+            if (enlace.trim()) leer(enlace)
+            else campo.current?.focus()
           }}
         >
           <div className="recuadro">
@@ -135,9 +124,7 @@ export function Anadir() {
             />
           </div>
           {!leyendo && (
-            <button type="button" className="boton" onClick={pegar}>
-              Pegar
-            </button>
+            <button className="boton">Añadir</button>
           )}
         </form>
         {leyendo ? (
