@@ -1,0 +1,17 @@
+# Supabase gratis se pausa tras una semana sin uso. Esta consulta diaria lo evita.
+name: Mantener activa la base de datos
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # La clave es la pública de la web. Sin sesión, la consulta no devuelve ninguna fila.
+      - run: >-
+          curl --fail --silent --show-error --retry 3
+          -H "apikey: sb_publishable_ZPgcVmfDDCGXDbZO3SCybQ_QXrZBy6p"
+          "https://bnomzsoryaiilawhslji.supabase.co/rest/v1/profiles?select=id&limit=1"
