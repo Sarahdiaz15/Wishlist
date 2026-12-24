@@ -886,6 +886,8 @@ input::placeholder {
 }
 .abanico {
   position: relative;
+  /* El orden de las tarjetas no sale de aquí: menús y paneles quedan siempre por encima. */
+  isolation: isolate;
   height: 380px;
   margin: 0 -16px;
   /* El dedo en horizontal pasa las tarjetas; en vertical sigue moviendo la página. */
