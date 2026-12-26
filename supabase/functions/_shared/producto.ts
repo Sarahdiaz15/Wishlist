@@ -44,17 +44,29 @@ export function buscarEnlace(...textos: (string | null | undefined)[]): string |
   return null
 }
 
+/** Un nombre más largo se recorta al importarlo. */
+const LARGO_NOMBRE = 200
+
+/**
+ * Presentación que añade la tienda antes del nombre: "¡Hola! Haz clic en este/os
+ * enlace/s para descubrir este/os producto/s: …" (Sephora) o "Mira esto: …".
+ * "Hola" solo cuenta si sigue una frase así, porque también hay productos con ese nombre.
+ */
+const PRESENTACION =
+  /^[¡!]?(?:hola\b[^:]*\b(?:enlace|link|producto|art[ií]culo)[^:]*|(?:haz clic|mira|echa|descubre|he encontrado|te comparto|check|look)\b[^:]*):\s*/i
+const FRASE_SUELTA = /^[¡!]?(haz clic|mira|echa|descubre|he encontrado|te comparto|check|look)\b/i
+
 /** El nombre que algunas tiendas copian junto al enlace ("Pocket Blush - Colorete… www.sephora.es/p/…"). */
 export function nombreDelTexto(...textos: (string | null | undefined)[]): string | null {
   for (const t of textos) {
-    const nombre = t
-      ?.replace(/https?:\/\/\S+/gi, ' ')
-      .replace(/(^|\s)(?:[\w-]+\.)+[a-z]{2,}\/\S*/gi, ' ')
-      .replace(/\s+/g, ' ')
-      .replace(/[\s:|–-]+$/, '')
-      .trim()
-    if (nombre && nombre.length >= 3 && !/^[¡!]?(mira|echa|descubre|he encontrado|te comparto|check|look)\b/i.test(nombre)) {
-      return nombre.slice(0, 120)
+    // Cada trozo entre enlaces por separado: si vienen varios productos, vale el primero.
+    for (const trozo of t?.split(/https?:\/\/\S+|(?<=^|\s)(?:[\w-]+\.)+[a-z]{2,}\/\S*/i) ?? []) {
+      const nombre = trozo
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(PRESENTACION, '')
+        .replace(/[\s:|–-]+$/, '')
+      if (nombre.length >= 3 && !FRASE_SUELTA.test(nombre)) return nombre.slice(0, LARGO_NOMBRE)
     }
   }
   return null
@@ -208,7 +220,7 @@ export function leerHtml(html: string, u: URL): Producto {
 
   return {
     url: u.href,
-    title: (nombre || (og ? limpiarTitulo(og, tienda(u)) : null) || deUrl.title)?.slice(0, 120) ?? null,
+    title: (nombre || (og ? limpiarTitulo(og, tienda(u)) : null) || deUrl.title)?.slice(0, LARGO_NOMBRE) ?? null,
     store: tienda(u),
     price:
       precioOferta(p?.offers) ??
