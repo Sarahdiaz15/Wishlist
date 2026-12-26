@@ -5,14 +5,15 @@ import './index.css'
 import App from './App.tsx'
 import { aplicarVersionNueva, vigilarVersiones } from './lib/actualizar.ts'
 import { Avisos } from './lib/avisos.tsx'
+import { pantallaDeFondo } from './lib/fondo.ts'
 
-/** Cada pantalla empieza arriba. */
+/** Cada pantalla empieza arriba. Abrir o cerrar el panel de Mi cuenta no mueve la de debajo. */
 function AlPrincipio() {
-  const { pathname } = useLocation()
+  const pantalla = pantallaDeFondo(useLocation())
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
     aplicarVersionNueva()
-  }, [pathname])
+  }, [pantalla])
   return null
 }
 

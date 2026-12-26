@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { useDatos } from '../lib/datos'
 import { cuantos, dinero } from '../lib/formato'
 import { supabase, type Deseo } from '../lib/supabase'
-import { Avatar, BotonVolver, Foto, Menu, Titulo, Vacio } from '../ui/piezas'
+import { AccesoCuenta, Avatar, BotonVolver, Foto, Menu, Titulo, Vacio } from '../ui/piezas'
 import { Icono } from '../ui/Icono'
 
 // Alturas de las fotos para que las dos columnas queden desiguales.
@@ -57,7 +57,7 @@ function ListaDe({ id }: { id: string }) {
     <main className="pantalla con-menu lista">
       <div className="barra">
         <BotonVolver a="/" />
-        <Avatar nombre={duena.name} foto={duena.avatar_url} />
+        <AccesoCuenta nombre={yo.name} foto={yo.avatar_url} />
       </div>
       {mia ? <Titulo fina="Mi" negrita="lista" /> : <Titulo fina="La lista de" negrita={duena.name} />}
       {deseos.length > 0 ? (

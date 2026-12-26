@@ -11,22 +11,21 @@ import { BotonCopiarClave, BotonInstalarAtajo, useClave } from '../ui/Atajo'
 import { Avatar, BotonVolver, Campo, Hoja, MensajeError, Nota, Titulo, Trama } from '../ui/piezas'
 import { Icono, type NombreIcono } from '../ui/Icono'
 import { CambiarAvatar, useSubida } from '../ui/SubirFoto'
-import Inicio from './Inicio'
 
-/** Panel lateral que se abre sobre el inicio al tocar el avatar. */
-export function Cuenta() {
+/** Panel lateral que se abre al tocar mi foto, sobre la pantalla en la que esté. */
+export function Cuenta({ fondo }: { fondo: string }) {
   const { yo } = useDatos()
   const navegar = useNavigate()
   const [saliendo, setSaliendo] = useState(false)
 
   useEffect(() => {
-    const tecla = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('dialog[open]') && navegar('/')
+    const tecla = (e: KeyboardEvent) => e.key === 'Escape' && !document.querySelector('dialog[open]') && navegar(fondo)
     document.addEventListener('keydown', tecla)
     return () => document.removeEventListener('keydown', tecla)
-  }, [navegar])
+  }, [navegar, fondo])
 
   const opcion = (a: string, icono: NombreIcono, texto: string) => (
-    <Link to={a} className="opcion">
+    <Link to={a} state={{ fondo }} className="opcion">
       <span>
         <Icono nombre={icono} grosor={1.8} />
       </span>
@@ -37,10 +36,7 @@ export function Cuenta() {
 
   return (
     <>
-      <div inert>
-        <Inicio />
-      </div>
-      <div className="velo" onClick={() => navegar('/')} />
+      <div className="velo" onClick={() => navegar(fondo)} />
       <div className="panel-zona">
         <aside className="panel" aria-label="Mi cuenta">
           <Trama />
@@ -50,7 +46,7 @@ export function Cuenta() {
               <h1>
                 Mi <b>cuenta</b>
               </h1>
-              <BotonVolver a="/" icono="cerrar" />
+              <BotonVolver a={fondo} icono="cerrar" />
             </div>
             <div className="cuenta-avatar">
               <Avatar nombre={yo.name} foto={yo.avatar_url} tam={104} />
