@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Icono, type NombreIcono } from './Icono'
 
 export function Logo({ tam = 26 }: { tam?: number }) {
@@ -25,8 +25,10 @@ export function Trama() {
 }
 
 export function BotonVolver({ a, icono = 'volver' }: { a: string; icono?: 'volver' | 'cerrar' }) {
+  // El estado recuerda sobre qué pantalla estaba abierto el panel de Mi cuenta.
+  const { state } = useLocation()
   return (
-    <Link to={a} aria-label={icono === 'volver' ? 'Volver' : 'Cerrar'} className="redondo">
+    <Link to={a} state={state} aria-label={icono === 'volver' ? 'Volver' : 'Cerrar'} className="redondo">
       <Icono nombre={icono} grosor={2} />
     </Link>
   )
@@ -40,6 +42,16 @@ export function Titulo({ fina, negrita, tam = 40 }: { fina: string; negrita: str
       <br />
       <b>{negrita}</b>
     </h1>
+  )
+}
+
+/** Mi foto, arriba a la derecha: abre el panel de Mi cuenta sobre la pantalla en la que estoy. */
+export function AccesoCuenta({ nombre, foto, tam }: { nombre: string; foto: string | null; tam?: number }) {
+  const { pathname } = useLocation()
+  return (
+    <Link to="/cuenta" state={{ fondo: pathname }} aria-label="Mi cuenta">
+      <Avatar nombre={nombre} foto={foto} tam={tam} />
+    </Link>
   )
 }
 

@@ -4,7 +4,7 @@ import { useDatos } from '../lib/datos'
 import { faltan } from '../lib/faltan'
 import { esAndroid, esIphone, estaInstalada } from '../lib/plataforma'
 import type { Deseo, Persona } from '../lib/supabase'
-import { Avatar, Foto, Logo, Menu } from '../ui/piezas'
+import { AccesoCuenta, Avatar, Foto, Logo, Menu } from '../ui/piezas'
 import { Icono } from '../ui/Icono'
 
 export default function Inicio() {
@@ -14,9 +14,7 @@ export default function Inicio() {
     <main className={conBanner ? 'pantalla con-menu inicio con-banner' : 'pantalla con-menu inicio'}>
       <header className="barra">
         <Logo />
-        <Link to="/cuenta" aria-label="Mi cuenta">
-          <Avatar nombre={yo.name} foto={yo.avatar_url} tam={40} />
-        </Link>
+        <AccesoCuenta nombre={yo.name} foto={yo.avatar_url} tam={40} />
       </header>
       {pendientes.length > 0 ? <BannerPendiente deseos={pendientes} /> : conBanner && <BannerInstalar />}
       <div className="portada">
