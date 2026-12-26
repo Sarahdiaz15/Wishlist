@@ -994,12 +994,24 @@ input::placeholder {
 }
 .tarjeta-foto {
   position: relative;
-  height: 140px;
   border-radius: 16px;
   overflow: hidden;
-  background: #f3e6d6;
 }
-.alta .tarjeta-foto {
+/* La foto se ve entera: el hueco toma su forma, sea cuadrada o alargada. */
+.tarjeta-foto img,
+.detalle-foto img {
+  height: auto;
+  /* Solo hasta que carga; después manda la proporción de la foto. */
+  aspect-ratio: auto 3 / 4;
+  object-fit: contain;
+}
+.tarjeta-foto img {
+  max-height: 320px;
+}
+.tarjeta-foto .sin-foto {
+  height: 140px;
+}
+.alta .tarjeta-foto .sin-foto {
   height: 206px;
 }
 .tarjeta-nombre {
@@ -1145,10 +1157,14 @@ input::placeholder {
 }
 .detalle-foto > div {
   position: relative;
-  height: 300px;
   border-radius: 20px;
   overflow: hidden;
-  background: #f3e6d6;
+}
+.detalle-foto img {
+  max-height: 520px;
+}
+.detalle-foto .sin-foto {
+  height: 300px;
 }
 .detalle-foto .etiqueta {
   left: 10px;
