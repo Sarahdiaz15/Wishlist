@@ -404,7 +404,12 @@ function Completar({ inicial, id }: { inicial: DatosDeseo; id?: string }) {
           />
         )}
         {campos.includes('size') && (
-          <Tallas valor={valores.size} alCambiar={(size) => poner({ size })} falta={falta('size')} />
+          <Tallas
+            nombre={valores.title}
+            valor={valores.size}
+            alCambiar={(size) => poner({ size })}
+            falta={falta('size')}
+          />
         )}
         {campos.includes('reference') && (
           <Campo

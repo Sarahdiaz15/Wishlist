@@ -1,20 +1,27 @@
 import { useState } from 'react'
+import { esCalzado } from '../lib/calzado'
 
-const TALLAS = ['XS', 'S', 'M', 'L', 'XL']
+const ROPA = ['XS', 'S', 'M', 'L', 'XL']
+const CALZADO = ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44']
 
 /** null: sin elegir. '': sin talla. */
 export function Tallas({
+  nombre,
   valor,
   alCambiar,
   opcional,
   falta,
 }: {
+  /** Nombre del deseo: si es de calzado, las tallas son números. */
+  nombre: string | null
   valor: string | null
   alCambiar: (v: string | null) => void
   opcional?: boolean
   falta?: boolean
 }) {
-  const esOtra = !!valor && !TALLAS.includes(valor)
+  const calzado = esCalzado(nombre)
+  const tallas = calzado ? CALZADO : ROPA
+  const esOtra = !!valor && !tallas.includes(valor)
   const [otra, setOtra] = useState(esOtra)
   const abierta = otra || esOtra
   const elegir = (v: string) => {
@@ -28,7 +35,7 @@ export function Tallas({
         {falta && <span className="falta">Falta</span>}
       </div>
       <div role="group" aria-label="Talla" className={falta ? 'tallas mal' : 'tallas'}>
-        {TALLAS.map((t) => (
+        {tallas.map((t) => (
           <button type="button" key={t} aria-pressed={!abierta && valor === t} onClick={() => elegir(t)}>
             {t}
           </button>
@@ -52,7 +59,7 @@ export function Tallas({
             <input
               autoFocus={!esOtra}
               aria-label="Otra talla"
-              placeholder="Ej. 38 o 50 ml"
+              placeholder={calzado ? 'Ej. 38,5' : 'Ej. 38 o 50 ml'}
               maxLength={30}
               value={valor ?? ''}
               onChange={(e) => {
