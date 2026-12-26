@@ -27,6 +27,16 @@ test('nombre y enlace sin https, como los copia Sephora', () => {
   assert.equal(nombreDelTexto('Mira esto: https://www.zara.com/x.html'), null)
 })
 
+test('quita la presentación que añade la tienda al compartir', () => {
+  const hola = '¡Hola! Haz clic en este/os enlace/s para descubrir este/os producto/s: '
+  const duo = 'Kiss Me Lip Duo Warm Peach - Set para labios'
+  assert.equal(nombreDelTexto(`${hola}${duo} https://www.sephora.es/p/824116.html`), duo)
+  assert.equal(nombreDelTexto(`${hola}\n${duo}\nwww.sephora.es/p/824116.html\nOtro www.sephora.es/p/1.html`), duo)
+  assert.equal(nombreDelTexto(`${hola}https://www.sephora.es/p/824116.html`), null)
+  assert.equal(nombreDelTexto('Mira esto: Vestido rojo https://www.zara.com/x.html'), 'Vestido rojo')
+  assert.equal(nombreDelTexto('Hola - Polvos bronceadores www.sephora.es/p/1.html'), 'Hola - Polvos bronceadores')
+})
+
 test('solo direcciones públicas', () => {
   for (const u of ['http://localhost/a', 'http://127.0.0.1/', 'http://169.254.169.254/x', 'http://[::1]/', 'ftp://a.com', 'https://a.com:8080', 'http://x.internal/'])
     assert.equal(urlPublica(u), null, u)

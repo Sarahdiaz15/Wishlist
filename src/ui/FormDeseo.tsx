@@ -75,7 +75,7 @@ export function FormDeseo({ usuario, inicial, textoGuardar, alGuardar }: Props) 
         <Campo
           etiqueta="Nombre del deseo"
           placeholder="Ej. Vestido midi de lino"
-          maxLength={120}
+          maxLength={200}
           value={titulo}
           onChange={(e) => setTitulo(e.target.value)}
           error={intentado && errores.titulo}

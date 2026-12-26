@@ -384,7 +384,7 @@ function Completar({ inicial, id }: { inicial: DatosDeseo; id?: string }) {
             etiqueta="Nombre del deseo"
             falta={falta('title')}
             placeholder="Ej. Vestido midi de lino"
-            maxLength={120}
+            maxLength={200}
             value={valores.title ?? ''}
             onChange={(e) => poner({ title: e.target.value })}
           />
