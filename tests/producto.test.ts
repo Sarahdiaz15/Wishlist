@@ -51,6 +51,22 @@ test('nombre y referencia de Zara desde la dirección', () => {
   assert.equal(tienda(new URL('https://www.miniso.es/a')), 'Miniso')
 })
 
+test('nombre y referencia de Stradivarius desde la dirección, con el color', () => {
+  const de = (ruta: string) => desdeUrl(new URL(ruta))
+  assert.deepEqual(de('https://www.stradivarius.com/es/jersey-punto-manga-japonesa-cuello-mao-l05005702?colorId=004&style=0&categoryId=0'), {
+    title: 'Jersey punto manga japonesa cuello mao',
+    reference: '5005/702/004',
+  })
+  assert.equal(de('https://www.stradivarius.com/es/falda-pantalon-abertura-lateral-l04799768?colorId=001&pelement=549202589').reference, '4799/768/001')
+  assert.equal(de('https://www.stradivarius.com/es/falda-pantalon-l04799768').reference, '4799/768')
+  assert.equal(de('https://www.zara.com/es/es/botin-tacon-piel-p12108910.html').reference, '12108/910')
+  // Bershka solo trae un número interno.
+  assert.deepEqual(de('https://www.bershka.com/es/jersey-cuello-panadero-perkins-c0p231065702.html?colorId=300'), {
+    title: 'Jersey cuello panadero perkins',
+    reference: null,
+  })
+})
+
 test('lee JSON-LD', () => {
   const html = `<script type="application/ld+json">{"@graph":[{"@type":"BreadcrumbList"},{"@type":"Product","name":"S&eacute;rum &amp; crema","image":["//img.x.com/a.jpg"],"sku":"P123","offers":[{"@type":"Offer","price":"32.00"}]}]}</script>`
   const p = leerHtml(html, new URL('https://www.sephora.es/p/serum-P123.html'))
