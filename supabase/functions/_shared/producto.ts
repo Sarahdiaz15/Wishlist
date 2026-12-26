@@ -100,10 +100,14 @@ export function tienda(u: URL): string {
 /** Lo que se puede saber solo con la dirección, aunque la tienda no deje leer la página. */
 export function desdeUrl(u: URL): { title: string | null; reference: string | null } {
   const ultimo = decodeURIComponentSeguro(u.pathname.split('/').filter(Boolean).pop() ?? '').replace(/\.html?$/i, '')
-  let reference: string | null = null
-  const zara = u.hostname.includes('zara') && ultimo.match(/-p(\d{5})(\d{3})$/)
-  if (zara) reference = `${Number(zara[1])}/${zara[2]}`
-  const limpio = ultimo.replace(/-?(?:c\d+)?p\d{4,}$/i, '').replace(/-\d{5,}$/, '')
+  // Modelo y calidad van en la dirección: "-p02731044" en Zara y "-l05005702" en Stradivarius y otras del grupo.
+  // En Bershka ese número ("-c0p231065702") es interno y no sirve como referencia.
+  const m = u.hostname.includes('zara')
+    ? ultimo.match(/-p0?(\d{4,5})(\d{3})$/)
+    : /stradivarius|pullandbear|massimodutti|oysho|lefties/.test(u.hostname) && ultimo.match(/-l0?(\d{4,5})(\d{3})$/)
+  const color = u.searchParams.get('colorId')
+  const reference = !m ? null : [m[1], m[2], ...(color && /^\d{3}$/.test(color) ? [color] : [])].join('/')
+  const limpio = ultimo.replace(/-?(?:c\d+)?p\d{4,}$/i, '').replace(/-l\d{8}$/, '').replace(/-\d{5,}$/, '')
   const palabras = limpio.split(/[-_]+/).filter(Boolean)
   const title =
     palabras.length >= 2 && palabras.every((p) => /^[\p{L}\d]+$/u.test(p))
