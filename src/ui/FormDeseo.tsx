@@ -98,7 +98,7 @@ export function FormDeseo({ usuario, inicial, textoGuardar, alGuardar }: Props) 
           value={tienda}
           onChange={(e) => setTienda(e.target.value)}
         />
-        <Tallas valor={talla} alCambiar={setTalla} opcional />
+        <Tallas nombre={titulo} valor={talla} alCambiar={setTalla} opcional />
         <Campo
           etiqueta="Referencia"
           opcional
