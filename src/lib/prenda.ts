@@ -3,19 +3,22 @@ const CALZADO =
   'zuecos?|mules?|alpargatas?|espadrilles?|chanclas?|nauticos|merceditas|stilettos?|slingbacks?|loafers?|boots|pantuflas?|' +
   'air force|air max|samba|gazelle|stan smith|converse|birkenstock|crocs|uggs?|dr\\.? martens'
 
-// Si el nombre empieza por otra cosa, el calzado es solo un detalle: "Pantalón corte bota", "Spray para zapatos".
+const PANTALON = 'pantalon(?:es)?|vaqueros?|jeans?|shorts?|bermudas?|chinos'
+
+// Si el nombre empieza por otra cosa, lo demás es solo un detalle: "Falda pantalón", "Spray para zapatos".
 const OTRA_COSA =
-  'pantalon(?:es)?|vaqueros?|jeans?|leggings?|mallas?|faldas?|vestidos?|monos?|petos?|camis(?:as?|etas?)|tops?|bod(?:y|ies)|' +
+  'leggings?|mallas?|pijamas?|conjuntos?|cintur(?:on|ones)|faldas?|vestidos?|monos?|petos?|camis(?:as?|etas?)|tops?|bod(?:y|ies)|' +
   'jerse(?:y|is)|sudaderas?|chaquetas?|abrigos?|chandal(?:es)?|calcetin(?:es)?|medias|bolsos?|bolsas?|mochilas?|fundas?|' +
   'cajas?|sprays?|cremas?|limpiador(?:es)?|cepillos?|cordones|plantillas?|hormas?|collar(?:es)?|colgantes?|pendientes?|pulseras?|llaveros?'
 
-const PRIMERA = new RegExp(`(?<![a-z])(?:(${CALZADO})|(?:${OTRA_COSA}))(?![a-z])`)
+const PRIMERA = new RegExp(`(?<![a-z])(?:(${CALZADO})|(${PANTALON})|(?:${OTRA_COSA}))(?![a-z])`)
 
-/** Si el nombre de un deseo es de calzado. Manda la primera prenda que aparece. */
-export function esCalzado(nombre: string | null): boolean {
+/** Qué tallas usa un deseo según su nombre. Manda la primera prenda que aparece. */
+export function tipoDeTalla(nombre: string | null): 'calzado' | 'pantalon' | 'ropa' {
   const limpio = (nombre ?? '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-  return !!limpio.match(PRIMERA)?.[1]
+  const m = limpio.match(PRIMERA)
+  return m?.[1] ? 'calzado' : m?.[2] ? 'pantalon' : 'ropa'
 }
