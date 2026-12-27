@@ -1,8 +1,12 @@
 import { useState } from 'react'
-import { esCalzado } from '../lib/calzado'
+import { tipoDeTalla } from '../lib/prenda'
 
-const ROPA = ['XS', 'S', 'M', 'L', 'XL']
-const CALZADO = ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44']
+const TALLAS = {
+  ropa: ['XS', 'S', 'M', 'L', 'XL'],
+  pantalon: ['32', '34', '36', '38', '40', '42', '44', '46', '48', '50'],
+  calzado: ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44'],
+}
+const EJEMPLO = { ropa: 'Ej. 38 o 50 ml', pantalon: 'Ej. S o W28', calzado: 'Ej. 38,5' }
 
 /** null: sin elegir. '': sin talla. */
 export function Tallas({
@@ -12,15 +16,15 @@ export function Tallas({
   opcional,
   falta,
 }: {
-  /** Nombre del deseo: si es de calzado, las tallas son números. */
+  /** Nombre del deseo: los pantalones y el calzado llevan números. */
   nombre: string | null
   valor: string | null
   alCambiar: (v: string | null) => void
   opcional?: boolean
   falta?: boolean
 }) {
-  const calzado = esCalzado(nombre)
-  const tallas = calzado ? CALZADO : ROPA
+  const tipo = tipoDeTalla(nombre)
+  const tallas = TALLAS[tipo]
   const esOtra = !!valor && !tallas.includes(valor)
   const [otra, setOtra] = useState(esOtra)
   const abierta = otra || esOtra
@@ -59,7 +63,7 @@ export function Tallas({
             <input
               autoFocus={!esOtra}
               aria-label="Otra talla"
-              placeholder={calzado ? 'Ej. 38,5' : 'Ej. 38 o 50 ml'}
+              placeholder={EJEMPLO[tipo]}
               maxLength={30}
               value={valor ?? ''}
               onChange={(e) => {
