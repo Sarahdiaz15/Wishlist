@@ -1014,6 +1014,18 @@ input::placeholder {
 .alta .tarjeta-foto .sin-foto {
   height: 206px;
 }
+.tarjeta-tienda {
+  padding: 10px 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--suave);
+  overflow-wrap: anywhere;
+}
+.tarjeta-tienda + .tarjeta-nombre {
+  padding-top: 3px;
+  min-height: 0;
+}
 .tarjeta-nombre {
   /* El hueco de abajo deja el nombre por encima de la esquina recortada. */
   padding: 10px 4px 10px;
@@ -1098,6 +1110,7 @@ input::placeholder {
   opacity: 0.45;
   filter: grayscale(0.6);
 }
+.apagada .tarjeta-tienda,
 .apagada .tarjeta-nombre {
   opacity: 0.6;
 }

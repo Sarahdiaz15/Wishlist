@@ -125,6 +125,7 @@ function Tarjeta({ deseo, alta, nuevo }: { deseo: Deseo; alta: boolean; nuevo: b
             nuevo && <span className="etiqueta">Nuevo</span>
           )}
         </div>
+        {deseo.store && <div className="tarjeta-tienda">{deseo.store}</div>}
         <div className="tarjeta-nombre">{deseo.title}</div>
         <div className={precio.length > 8 ? 'tarjeta-precio largo' : 'tarjeta-precio'}>
           <span>{precio}</span>
