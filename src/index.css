@@ -980,6 +980,18 @@ input::placeholder {
   flex-direction: column;
   gap: 14px;
 }
+.mosaico {
+  position: relative;
+}
+.mosaico > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(50% - 6px);
+}
+.mosaico > .derecha {
+  left: calc(50% + 6px);
+}
 .tarjeta {
   --fondo: var(--crema);
   position: relative;

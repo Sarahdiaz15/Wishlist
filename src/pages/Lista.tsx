@@ -5,8 +5,9 @@ import { cuantos, dinero } from '../lib/formato'
 import { supabase, type Deseo } from '../lib/supabase'
 import { AccesoCuenta, Avatar, BotonVolver, Foto, Menu, Titulo, Vacio } from '../ui/piezas'
 import { Icono } from '../ui/Icono'
+import { Mosaico } from '../ui/Mosaico'
 
-// Alturas de las fotos para que las dos columnas queden desiguales.
+// Alturas del dibujo de los deseos sin foto, para que no queden todos iguales.
 const ALTAS = [true, false, false, true, false, true]
 
 /** Última vez que entré en la lista, para marcar lo que es nuevo desde entonces. */
@@ -50,8 +51,6 @@ function ListaDe({ id }: { id: string }) {
   const deseos = listaDe(id)
   const esNuevo = (d: Deseo) => !!visita && new Date(d.listed_at) > new Date(visita)
   const nuevos = deseos.filter(esNuevo).length
-  const columna = (resto: number) =>
-    deseos.map((d, i) => i % 2 === resto && <Tarjeta key={d.id} deseo={d} alta={ALTAS[i % 6]} nuevo={esNuevo(d)} />)
 
   return (
     <main className="pantalla con-menu lista">
@@ -71,10 +70,11 @@ function ListaDe({ id }: { id: string }) {
               </>
             )}
           </p>
-          <div className="columnas">
-            <div>{columna(0)}</div>
-            <div>{columna(1)}</div>
-          </div>
+          <Mosaico>
+            {deseos.map((d, i) => (
+              <Tarjeta key={d.id} deseo={d} alta={ALTAS[i % 6]} nuevo={esNuevo(d)} />
+            ))}
+          </Mosaico>
         </>
       ) : mia ? (
         <Vacio
